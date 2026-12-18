@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ANCIENT HUB — фанатская база героев и предметов Dota 2">
+    <meta name="description" content="ANCIENT HUB — фанатская база Dota 2">
     <title>ANCIENT HUB — Dota 2</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,19 +13,15 @@
 
 <header class="header">
     <a href="#home" class="logo">ANCIENT<span>HUB</span></a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
     </button>
-
     <nav class="navigation" id="navigation">
         <a href="#home">Главная</a>
         <a href="#heroes">Герои</a>
         <a href="#items">Предметы</a>
+        <a href="#networth">Нетворс</a>
         <a href="#world">Мир Dota</a>
-        <a href="#contact">Контакты</a>
         <a href="https://www.dota2.com/" target="_blank" rel="noopener noreferrer">Официальный сайт</a>
     </nav>
 </header>
@@ -32,19 +29,18 @@
 <main>
     <section class="hero-section" id="home">
         <video class="hero-video" autoplay muted loop playsinline>
-    <source src="video/dota-background.mp4" type="video/mp4">
-</video>
-
-<div class="hero-overlay"></div>
+            <source src="video/dota-background.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
         <div class="hero-content">
             <p class="eyebrow">THE BATTLE BEGINS</p>
             <h1>ПОЗНАЙ МИР<br><span>DOTA 2</span></h1>
             <p class="hero-description">
-                Изучай героев, собирай предметы и открывай секреты
-                одной из самых известных MOBA-игр.
+                Герои, предметы, игровые механики и инструменты
+                для настоящих поклонников Dota 2.
             </p>
             <a href="#heroes" class="main-button">ИЗУЧИТЬ ГЕРОЕВ</a>
-            <a href="https://www.dota2.com/" target="_blank" rel="noopener noreferrer" class="secondary-button">ОФИЦИАЛЬНЫЙ САЙТ</a>
+            <a href="https://www.dota2.com/" target="_blank" rel="noopener noreferrer" class="secondary-button">DOTA2.COM</a>
         </div>
     </section>
 
@@ -52,12 +48,11 @@
         <div class="section-heading">
             <p class="eyebrow">CHARACTER DATABASE</p>
             <h2>ГЕРОИ</h2>
-            <p>Выбери персонажа и узнай о нём больше.</p>
+            <p>Найди героя и изучи его особенности.</p>
         </div>
 
         <div class="hero-controls">
-            <input type="text" id="heroSearch" placeholder="Поиск героя...">
-
+            <input id="heroSearch" type="text" placeholder="Поиск героя...">
             <div class="filters">
                 <button class="filter active" data-filter="all">Все</button>
                 <button class="filter" data-filter="str">Сила</button>
@@ -75,45 +70,108 @@
         <div class="section-heading">
             <p class="eyebrow">ITEM DATABASE</p>
             <h2>ПРЕДМЕТЫ</h2>
-            <p>Предметы, которые помогают героям в сражениях.</p>
+            <p>Основные артефакты, которые используются в матчах.</p>
+        </div>
+
+        <input class="item-search" id="itemSearch" placeholder="Найти предмет...">
+
+        <div class="filters item-filters">
+            <button class="item-filter active" data-category="all">Все</button>
+            <button class="item-filter" data-category="consumable">Расходники</button>
+            <button class="item-filter" data-category="mobility">Передвижение</button>
+            <button class="item-filter" data-category="defense">Защита</button>
+            <button class="item-filter" data-category="attack">Атака</button>
+            <button class="item-filter" data-category="magic">Магия</button>
+            <button class="item-filter" data-category="late">Поздняя игра</button>
         </div>
 
         <div class="items-grid" id="itemsGrid"></div>
+        <p class="empty-state" id="itemEmpty">Предметы не найдены.</p>
+    </section>
+
+    <section class="section networth-section" id="networth">
+        <div class="section-heading">
+            <p class="eyebrow">PLAYER STATISTICS</p>
+            <h2>КАЛЬКУЛЯТОР НЕТВОРСА</h2>
+            <p>Собери инвентарь и посчитай стоимость предметов.</p>
+        </div>
+
+        <div class="calculator">
+            <div class="calculator-top">
+                <div>
+                    <label for="playerName">Игрок</label>
+                    <input id="playerName" placeholder="Название игрока" value="Player 1">
+                </div>
+                <div>
+                    <label for="extraGold">Дополнительное золото</label>
+                    <input id="extraGold" type="number" min="0" value="0">
+                </div>
+            </div>
+
+            <h3>ИНВЕНТАРЬ</h3>
+            <div class="inventory" id="inventory"></div>
+
+            <div class="calculator-bottom">
+                <div>
+                    <span>Стоимость предметов</span>
+                    <strong id="itemTotal">0</strong>
+                </div>
+                <div>
+                    <span>Золото</span>
+                    <strong id="goldTotal">0</strong>
+                </div>
+                <div class="networth-total">
+                    <span>NET WORTH</span>
+                    <strong id="networthTotal">0</strong>
+                </div>
+            </div>
+
+            <button class="reset-button" id="resetInventory">Очистить инвентарь</button>
+        </div>
+
+        <div class="calculator-picker">
+            <h3>ДОБАВИТЬ ПРЕДМЕТ</h3>
+            <input id="pickerSearch" placeholder="Поиск предмета...">
+            <div class="picker-grid" id="pickerGrid"></div>
+        </div>
     </section>
 
     <section class="section world-section" id="world">
         <div class="section-heading">
             <p class="eyebrow">THE WORLD OF DOTA</p>
-            <h2>МИР DOTA 2</h2>
+            <h2>СТОРОНЫ СРАЖЕНИЯ</h2>
+            <p>Две стороны. Два Древних. Одна цель.</p>
         </div>
 
-        <div class="world-grid">
-            <article class="world-card radiant">
-                <div class="world-symbol">☀</div>
-                <h3>RADIANT</h3>
-                <p>
-                    Светлая сторона карты. Здесь расположен один из двух Древних,
-                    который команда должна защищать от противника.
-                </p>
-            </article>
+        <div class="side-carousel">
+            <button class="carousel-arrow" id="sidePrev" aria-label="Предыдущая сторона">‹</button>
 
-            <article class="world-card dire">
-                <div class="world-symbol">◆</div>
-                <h3>DIRE</h3>
-                <p>
-                    Тёмная сторона карты. Её команда стремится уничтожить
-                    Древний противника и защитить собственную базу.
-                </p>
-            </article>
+            <div class="side-card radiant" id="sideCard">
+                <div class="side-image" id="sideImage"></div>
+                <div class="side-info">
+                    <p class="eyebrow" id="sideEyebrow">THE LIGHT</p>
+                    <h3 id="sideName">RADIANT</h3>
+                    <p id="sideDescription">
+                        Силы Света. Их база находится в юго-западной части карты.
+                    </p>
+                    <span id="sideLocation">ЮГО-ЗАПАД</span>
+                </div>
+            </div>
+
+            <button class="carousel-arrow" id="sideNext" aria-label="Следующая сторона">›</button>
+        </div>
+
+        <div class="carousel-dots">
+            <button class="dot active" data-side="0" aria-label="Radiant"></button>
+            <button class="dot" data-side="1" aria-label="Dire"></button>
         </div>
 
         <div class="world-info">
             <h3>ЦЕЛЬ ИГРЫ</h3>
             <p>
-                Dota 2 — командная многопользовательская игра.
                 Две команды по пять игроков сражаются на одной карте.
-                Главная задача каждой команды — уничтожить Древний
-                противника, защищая собственный.
+                Главная задача — уничтожить Древний противника,
+                защищая собственную базу.
             </p>
         </div>
     </section>
@@ -122,14 +180,13 @@
         <div class="section-heading">
             <p class="eyebrow">GET IN TOUCH</p>
             <h2>ОБРАТНАЯ СВЯЗЬ</h2>
-            <p>Оставь сообщение для администрации сайта.</p>
         </div>
 
         <form id="contactForm" class="contact-form">
-            <input type="text" id="contactName" placeholder="Твоё имя" required>
-            <input type="email" id="contactEmail" placeholder="Электронная почта" required>
-            <textarea id="contactMessage" placeholder="Твоё сообщение..." required></textarea>
-            <button type="submit" class="main-button">ОТПРАВИТЬ</button>
+            <input id="contactName" placeholder="Твоё имя" required>
+            <input id="contactEmail" type="email" placeholder="Электронная почта" required>
+            <textarea id="contactMessage" placeholder="Сообщение..." required></textarea>
+            <button class="main-button" type="submit">ОТПРАВИТЬ</button>
             <p id="formStatus"></p>
         </form>
     </section>
@@ -145,7 +202,7 @@
 <div class="modal" id="heroModal">
     <div class="modal-content">
         <button class="modal-close" id="modalClose">×</button>
-        <img src="" alt="" id="modalImage">
+        <img id="modalImage" src="" alt="">
         <div class="modal-info">
             <p class="eyebrow" id="modalRole"></p>
             <h2 id="modalName"></h2>
