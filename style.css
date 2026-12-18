@@ -17,33 +17,6 @@
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
-.hero-section {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(5, 7, 10, 0.92),
-        rgba(5, 7, 10, 0.55),
-        rgba(5, 7, 10, 0.75)
-    );
-    z-index: -1;
-}
-
 
 body {
     background: var(--background);
@@ -66,7 +39,7 @@ button, input, textarea {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(9,11,14,0.97);
+    background: rgba(9,11,14,.97);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -77,7 +50,6 @@ button, input, textarea {
     font-size: 23px;
     font-weight: 900;
     letter-spacing: 2px;
-    white-space: nowrap;
 }
 
 .logo span {
@@ -95,18 +67,17 @@ button, input, textarea {
     background: transparent;
     border: 1px solid var(--border);
     cursor: pointer;
-    z-index: 102;
 }
 
 .menu-toggle span {
     display: block;
-    width: 100%;
     height: 2px;
+    width: 100%;
     background: var(--accent);
-    transition: 0.3s;
+    transition: .3s;
 }
 
-.menu-toggle.active span:nth-child(1) {
+.menu-toggle.active span:first-child {
     transform: translateY(8px) rotate(45deg);
 }
 
@@ -114,7 +85,7 @@ button, input, textarea {
     opacity: 0;
 }
 
-.menu-toggle.active span:nth-child(3) {
+.menu-toggle.active span:last-child {
     transform: translateY(-8px) rotate(-45deg);
 }
 
@@ -127,10 +98,8 @@ button, input, textarea {
     padding: 15px;
     background: #11151a;
     border: 1px solid var(--accent);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    box-shadow: 0 12px 30px #0009;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
     z-index: 101;
 }
 
@@ -141,30 +110,40 @@ button, input, textarea {
 .navigation a {
     padding: 15px;
     color: var(--muted);
-    font-size: 14px;
     border-bottom: 1px solid var(--border);
-    transition: 0.2s;
-}
-
-.navigation a:last-child {
-    border-bottom: none;
+    font-size: 14px;
 }
 
 .navigation a:hover,
 .navigation a.active {
-    background: var(--surface-light);
     color: var(--accent);
+    background: var(--surface-light);
 }
 
 .hero-section {
     min-height: 610px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     align-items: center;
     padding: 80px 10%;
-    background:
-        linear-gradient(90deg, rgba(5,7,10,0.98), rgba(5,7,10,0.75), rgba(5,7,10,0.25)),
-        url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/home/heroes.png')
-        center/cover no-repeat;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,rgba(5,7,10,.95),rgba(5,7,10,.65),rgba(5,7,10,.3));
+    z-index: -1;
 }
 
 .hero-content {
@@ -180,10 +159,9 @@ button, input, textarea {
 }
 
 .hero-content h1 {
-    font-size: clamp(45px, 7vw, 82px);
+    font-size: clamp(45px,7vw,82px);
     line-height: 1.02;
     font-weight: 900;
-    letter-spacing: 2px;
 }
 
 .hero-content h1 span {
@@ -205,7 +183,7 @@ button, input, textarea {
     font-weight: 900;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: 0.25s;
+    transition: .25s;
 }
 
 .main-button {
@@ -214,7 +192,7 @@ button, input, textarea {
 }
 
 .secondary-button {
-    background: rgba(255,255,255,0.08);
+    background: #ffffff14;
     color: white;
     border: 1px solid var(--border);
     margin-left: 10px;
@@ -240,7 +218,7 @@ button, input, textarea {
 }
 
 .section-heading h2 {
-    font-size: clamp(30px, 5vw, 44px);
+    font-size: clamp(30px,5vw,44px);
     letter-spacing: 3px;
     margin-bottom: 14px;
 }
@@ -255,7 +233,9 @@ button, input, textarea {
     margin: 0 auto 35px;
 }
 
-#heroSearch {
+#heroSearch,
+.item-search,
+#pickerSearch {
     width: 100%;
     padding: 16px 20px;
     margin-bottom: 20px;
@@ -265,7 +245,9 @@ button, input, textarea {
     outline: none;
 }
 
-#heroSearch:focus {
+#heroSearch:focus,
+.item-search:focus,
+#pickerSearch:focus {
     border-color: var(--accent);
 }
 
@@ -276,17 +258,20 @@ button, input, textarea {
     gap: 10px;
 }
 
-.filter {
+.filter,
+.item-filter {
     padding: 11px 20px;
     background: var(--surface);
     color: var(--muted);
     border: 1px solid var(--border);
     cursor: pointer;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .filter:hover,
-.filter.active {
+.filter.active,
+.item-filter:hover,
+.item-filter.active {
     color: #111;
     background: var(--accent);
     border-color: var(--accent);
@@ -294,17 +279,16 @@ button, input, textarea {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
     gap: 20px;
 }
 
 .hero-card {
-    position: relative;
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
     cursor: pointer;
-    transition: 0.25s;
+    transition: .25s;
 }
 
 .hero-card:hover {
@@ -313,9 +297,8 @@ button, input, textarea {
 }
 
 .hero-card img {
-    display: block;
     width: 100%;
-    aspect-ratio: 1.25 / 1;
+    aspect-ratio: 1.25/1;
     object-fit: cover;
     background: var(--surface-light);
 }
@@ -341,24 +324,29 @@ button, input, textarea {
     padding: 35px;
 }
 
-.items-section {
+.items-section,
+.contact-section {
     background: #0d1014;
+}
+
+.item-filters {
+    margin-bottom: 35px;
 }
 
 .items-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 17px;
 }
 
 .item-card {
     display: flex;
     align-items: center;
     gap: 18px;
-    padding: 20px;
+    padding: 18px;
     background: var(--surface);
     border: 1px solid var(--border);
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .item-card:hover {
@@ -366,15 +354,16 @@ button, input, textarea {
     transform: translateY(-4px);
 }
 
-.item-card img {
-    width: 70px;
-    height: 70px;
+.item-card img,
+.picker-item img {
+    width: 65px;
+    height: 65px;
     object-fit: contain;
     background: var(--surface-light);
 }
 
 .item-info h3 {
-    font-size: 15px;
+    font-size: 14px;
     margin-bottom: 8px;
 }
 
@@ -383,42 +372,253 @@ button, input, textarea {
     font-size: 13px;
 }
 
-.world-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
+.add-item {
+    margin-top: 9px;
+    padding: 7px 12px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
 }
 
-.world-card {
-    padding: 45px 35px;
+.add-item:hover {
+    background: var(--accent);
+    color: #111;
+}
+
+.calculator {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
     background: var(--surface);
     border: 1px solid var(--border);
-    text-align: center;
 }
 
-.world-card.radiant {
-    border-top: 3px solid #85a96c;
+.calculator-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 35px;
 }
 
-.world-card.dire {
-    border-top: 3px solid #a34f4f;
+.calculator label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-.world-symbol {
-    font-size: 55px;
-    margin-bottom: 20px;
+.calculator input {
+    width: 100%;
+    padding: 13px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.calculator h3,
+.calculator-picker h3 {
     color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
 }
 
-.world-card h3 {
-    margin-bottom: 15px;
+.inventory {
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    gap: 12px;
+}
+
+.inventory-slot {
+    min-width: 0;
+    aspect-ratio: 1;
+    position: relative;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inventory-slot img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+.inventory-slot button {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    border: none;
+    color: white;
+    background: #000a;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.slot-empty {
+    color: #555;
+    font-size: 27px;
+}
+
+.calculator-bottom {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.calculator-bottom div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.calculator-bottom span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.calculator-bottom strong {
+    font-size: 22px;
+}
+
+.networth-total strong {
+    color: var(--accent);
+    font-size: 28px;
+}
+
+.reset-button {
+    margin-top: 25px;
+    padding: 11px 18px;
+    color: #e2a0a0;
+    background: transparent;
+    border: 1px solid #884747;
+    cursor: pointer;
+}
+
+.calculator-picker {
+    max-width: 900px;
+    margin: 45px auto 0;
+}
+
+.picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(190px,1fr));
+    gap: 12px;
+}
+
+.picker-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-align: left;
+    color: white;
+}
+
+.picker-item:hover {
+    border-color: var(--accent);
+}
+
+.picker-item span {
+    font-size: 13px;
+}
+
+.picker-item small {
+    display: block;
+    color: var(--accent);
+    margin-top: 6px;
+}
+
+.side-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.side-card {
+    width: min(750px,100%);
+    min-height: 370px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.side-image {
+    min-height: 370px;
+    background-size: cover;
+    background-position: center;
+}
+
+.radiant .side-image {
+    background-image: linear-gradient(0deg,#0005,#0001),url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/omniknight.png');
+}
+
+.dire .side-image {
+    background-image: linear-gradient(0deg,#0005,#0001),url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png');
+}
+
+.side-info {
+    padding: 45px 30px;
+    align-self: center;
+}
+
+.side-info h3 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.side-info p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.side-info span {
+    color: var(--accent);
+    font-size: 12px;
     letter-spacing: 2px;
 }
 
-.world-card p,
-.world-info p {
-    color: var(--muted);
-    line-height: 1.8;
+.carousel-arrow {
+    width: 45px;
+    height: 55px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #555;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--accent);
 }
 
 .world-info {
@@ -428,12 +628,13 @@ button, input, textarea {
 }
 
 .world-info h3 {
-    margin-bottom: 15px;
     color: var(--accent);
+    margin-bottom: 15px;
 }
 
-.contact-section {
-    background: #0d1014;
+.world-info p {
+    color: var(--muted);
+    line-height: 1.8;
 }
 
 .contact-form {
@@ -452,11 +653,6 @@ button, input, textarea {
     color: white;
     border: 1px solid var(--border);
     outline: none;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: var(--accent);
 }
 
 .contact-form textarea {
@@ -487,16 +683,12 @@ button, input, textarea {
     margin-top: 13px;
 }
 
-.footer > a:not(.logo):hover {
-    color: var(--accent);
-}
-
 .modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(0,0,0,0.85);
+    background: #000d;
     padding: 25px;
     align-items: center;
     justify-content: center;
@@ -546,17 +738,16 @@ button, input, textarea {
     color: white;
     font-size: 32px;
     cursor: pointer;
-    z-index: 2;
 }
 
-@media (max-width: 800px) {
+@media(max-width:800px) {
     .header {
         padding: 0 5%;
     }
 
     .navigation {
         right: 5%;
-        width: min(300px, 90vw);
+        width: min(300px,90vw);
     }
 
     .hero-section {
@@ -568,27 +759,49 @@ button, input, textarea {
         padding: 75px 5%;
     }
 
-    .world-grid {
+    .side-card {
         grid-template-columns: 1fr;
+    }
+
+    .side-image {
+        min-height: 230px;
     }
 }
 
-@media (max-width: 550px) {
+@media(max-width:550px) {
     .hero-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 12px;
-    }
-
-    .hero-card-info {
-        padding: 11px;
-    }
-
-    .hero-card-info h3 {
-        font-size: 14px;
     }
 
     .items-grid {
         grid-template-columns: 1fr;
+    }
+
+    .inventory {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .calculator-top,
+    .calculator-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .side-carousel {
+        gap: 8px;
+    }
+
+    .carousel-arrow {
+        flex-shrink: 0;
+        width: 35px;
+    }
+
+    .side-info {
+        padding: 30px 22px;
+    }
+
+    .side-info h3 {
+        font-size: 30px;
     }
 
     .secondary-button {
