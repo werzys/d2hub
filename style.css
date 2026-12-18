@@ -17,6 +17,33 @@
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 7, 10, 0.92),
+        rgba(5, 7, 10, 0.55),
+        rgba(5, 7, 10, 0.75)
+    );
+    z-index: -1;
+}
+
 
 body {
     background: var(--background);
