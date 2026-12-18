@@ -1,71 +1,99 @@
 
-
 const heroData = [
-    {name:"Anti-Mage",attribute:"agi",roles:"Керри, Убийца",description:"Anti-Mage — мобильный герой, специализирующийся на уничтожении противников с большим запасом маны.",image:"antimage"},
-    {name:"Axe",attribute:"str",roles:"Инициатор, Танк",description:"Axe провоцирует противников и выдерживает большое количество урона.",image:"axe"},
-    {name:"Bane",attribute:"uni",roles:"Поддержка, Контроль",description:"Bane использует способности, чтобы обездвиживать противников.",image:"bane"},
-    {name:"Bloodseeker",attribute:"agi",roles:"Керри, Убийца",description:"Bloodseeker выслеживает ослабленных противников и получает преимущество благодаря мобильности.",image:"bloodseeker"},
-    {name:"Crystal Maiden",attribute:"int",roles:"Поддержка, Контроль",description:"Crystal Maiden помогает команде способностями контроля и восстановления маны.",image:"crystal_maiden"},
-    {name:"Drow Ranger",attribute:"agi",roles:"Керри, Дальний бой",description:"Drow Ranger наносит высокий физический урон на расстоянии.",image:"drow_ranger"},
-    {name:"Earthshaker",attribute:"str",roles:"Инициатор, Поддержка",description:"Earthshaker контролирует противников мощными способностями с большим радиусом действия.",image:"earthshaker"},
-    {name:"Juggernaut",attribute:"agi",roles:"Керри, Убийца",description:"Juggernaut сочетает физический урон, мобильность и защитные способности.",image:"juggernaut"},
-    {name:"Mirana",attribute:"agi",roles:"Поддержка, Убийца",description:"Mirana использует дальние атаки, прыжок и точные стрелы для контроля противников.",image:"mirana"},
-    {name:"Shadow Fiend",attribute:"agi",roles:"Керри, Маг",description:"Shadow Fiend наносит огромный физический и магический урон.",image:"nevermore"},
-    {name:"Morphling",attribute:"agi",roles:"Керри",description:"Morphling меняет характеристики между силой и ловкостью.",image:"morphling"},
-    {name:"Phantom Assassin",attribute:"agi",roles:"Керри, Убийца",description:"Phantom Assassin специализируется на нанесении критического физического урона.",image:"phantom_assassin"},
-    {name:"Pudge",attribute:"str",roles:"Танк, Инициатор",description:"Pudge известен способностью Meat Hook, позволяющей притягивать противников.",image:"pudge"},
-    {name:"Razor",attribute:"agi",roles:"Керри",description:"Razor использует электрические способности и ослабляет противников.",image:"razor"},
-    {name:"Sand King",attribute:"uni",roles:"Инициатор, Танк",description:"Sand King контролирует область вокруг себя и начинает командные сражения.",image:"sand_king"},
-    {name:"Storm Spirit",attribute:"int",roles:"Убийца, Маг",description:"Storm Spirit обладает высокой мобильностью и может быстро перемещаться по карте.",image:"storm_spirit"},
-    {name:"Sven",attribute:"str",roles:"Керри, Инициатор",description:"Sven наносит мощный физический урон и способен оглушать противников.",image:"sven"},
-    {name:"Tiny",attribute:"str",roles:"Инициатор, Танк",description:"Tiny обладает мощными способностями, позволяющими быстро уничтожать противников.",image:"tiny"},
-    {name:"Vengeful Spirit",attribute:"uni",roles:"Поддержка, Инициатор",description:"Vengeful Spirit помогает команде и меняет расположение героев с помощью Nether Swap.",image:"vengefulspirit"},
-    {name:"Windranger",attribute:"uni",roles:"Поддержка, Убийца",description:"Windranger использует высокую скорость передвижения, контроль и мощные атаки.",image:"windrunner"},
-    {name:"Zeus",attribute:"int",roles:"Маг, Поддержка",description:"Zeus наносит магический урон и способен обнаруживать противников с помощью глобальной способности.",image:"zuus"},
-    {name:"Lina",attribute:"int",roles:"Маг, Поддержка",description:"Lina сочетает мощные магические способности и высокий урон по одиночным целям.",image:"lina"},
-    {name:"Lion",attribute:"int",roles:"Поддержка, Контроль",description:"Lion обладает несколькими способностями контроля и мощной атакующей магией.",image:"lion"},
-    {name:"Witch Doctor",attribute:"int",roles:"Поддержка, Маг",description:"Witch Doctor помогает союзникам и наносит значительный урон своими способностями.",image:"witch_doctor"},
-    {name:"Tidehunter",attribute:"str",roles:"Танк, Инициатор",description:"Tidehunter выдерживает много урона и оглушает противников вокруг себя.",image:"tidehunter"},
-    {name:"Lich",attribute:"int",roles:"Поддержка, Маг",description:"Lich использует ледяные способности для замедления и нанесения урона.",image:"lich"},
-    {name:"Enigma",attribute:"uni",roles:"Инициатор, Контроль",description:"Enigma способен изменить ход командного сражения благодаря Black Hole.",image:"enigma"},
-    {name:"Invoker",attribute:"int",roles:"Маг, Убийца",description:"Invoker обладает большим набором заклинаний и требует знания комбинаций способностей.",image:"invoker"},
-    {name:"Tinker",attribute:"int",roles:"Маг, Убийца",description:"Tinker использует технологические способности и многократно применяет заклинания.",image:"tinker"},
-    {name:"Sniper",attribute:"agi",roles:"Керри, Дальний бой",description:"Sniper атакует противников с большого расстояния.",image:"sniper"},
-    {name:"Slark",attribute:"agi",roles:"Керри, Убийца",description:"Slark быстро перемещается по карте и становится сильнее в затяжных боях.",image:"slark"},
-    {name:"Faceless Void",attribute:"agi",roles:"Керри, Инициатор",description:"Faceless Void контролирует большую область с помощью Chronosphere.",image:"faceless_void"}
+    {name:"Anti-Mage",attribute:"agi",roles:"Керри, Убийца",description:"Мобильный герой, специализирующийся на уничтожении противников с большим запасом маны.",image:"antimage"},
+    {name:"Axe",attribute:"str",roles:"Инициатор, Танк",description:"Провоцирует противников и выдерживает большое количество урона.",image:"axe"},
+    {name:"Bane",attribute:"uni",roles:"Поддержка, Контроль",description:"Использует способности для обездвиживания противников.",image:"bane"},
+    {name:"Bloodseeker",attribute:"agi",roles:"Керри, Убийца",description:"Выслеживает ослабленных противников и получает преимущество благодаря мобильности.",image:"bloodseeker"},
+    {name:"Crystal Maiden",attribute:"int",roles:"Поддержка, Контроль",description:"Помогает команде способностями контроля и восстановления маны.",image:"crystal_maiden"},
+    {name:"Drow Ranger",attribute:"agi",roles:"Керри, Дальний бой",description:"Наносит высокий физический урон на расстоянии.",image:"drow_ranger"},
+    {name:"Earthshaker",attribute:"str",roles:"Инициатор, Поддержка",description:"Контролирует противников мощными способностями.",image:"earthshaker"},
+    {name:"Juggernaut",attribute:"agi",roles:"Керри, Убийца",description:"Сочетает физический урон, мобильность и защитные способности.",image:"juggernaut"},
+    {name:"Mirana",attribute:"agi",roles:"Поддержка, Убийца",description:"Использует дальние атаки, прыжок и точные стрелы.",image:"mirana"},
+    {name:"Shadow Fiend",attribute:"agi",roles:"Керри, Маг",description:"Наносит физический и магический урон.",image:"nevermore"},
+    {name:"Morphling",attribute:"agi",roles:"Керри",description:"Меняет характеристики между силой и ловкостью.",image:"morphling"},
+    {name:"Phantom Assassin",attribute:"agi",roles:"Керри, Убийца",description:"Специализируется на нанесении критического физического урона.",image:"phantom_assassin"},
+    {name:"Pudge",attribute:"str",roles:"Танк, Инициатор",description:"Известен способностью Meat Hook, позволяющей притягивать противников.",image:"pudge"},
+    {name:"Razor",attribute:"agi",roles:"Керри",description:"Использует электрические способности и ослабляет противников.",image:"razor"},
+    {name:"Sand King",attribute:"uni",roles:"Инициатор, Танк",description:"Контролирует область вокруг себя.",image:"sand_king"},
+    {name:"Storm Spirit",attribute:"int",roles:"Убийца, Маг",description:"Обладает высокой мобильностью.",image:"storm_spirit"},
+    {name:"Sven",attribute:"str",roles:"Керри, Инициатор",description:"Наносит мощный физический урон и оглушает противников.",image:"sven"},
+    {name:"Tiny",attribute:"str",roles:"Инициатор, Танк",description:"Обладает мощными способностями для уничтожения противников.",image:"tiny"},
+    {name:"Vengeful Spirit",attribute:"uni",roles:"Поддержка, Инициатор",description:"Помогает команде и меняет расположение героев.",image:"vengefulspirit"},
+    {name:"Windranger",attribute:"uni",roles:"Поддержка, Убийца",description:"Использует скорость передвижения, контроль и мощные атаки.",image:"windrunner"},
+    {name:"Zeus",attribute:"int",roles:"Маг, Поддержка",description:"Наносит магический урон и обнаруживает противников глобальной способностью.",image:"zuus"},
+    {name:"Lina",attribute:"int",roles:"Маг, Поддержка",description:"Сочетает мощные магические способности и высокий урон.",image:"lina"},
+    {name:"Lion",attribute:"int",roles:"Поддержка, Контроль",description:"Обладает несколькими способностями контроля.",image:"lion"},
+    {name:"Witch Doctor",attribute:"int",roles:"Поддержка, Маг",description:"Помогает союзникам и наносит значительный урон.",image:"witch_doctor"},
+    {name:"Tidehunter",attribute:"str",roles:"Танк, Инициатор",description:"Выдерживает много урона и оглушает противников вокруг себя.",image:"tidehunter"},
+    {name:"Lich",attribute:"int",roles:"Поддержка, Маг",description:"Использует ледяные способности для замедления и нанесения урона.",image:"lich"},
+    {name:"Enigma",attribute:"uni",roles:"Инициатор, Контроль",description:"Может изменить ход командного сражения благодаря Black Hole.",image:"enigma"},
+    {name:"Invoker",attribute:"int",roles:"Маг, Убийца",description:"Обладает большим набором заклинаний.",image:"invoker"},
+    {name:"Tinker",attribute:"int",roles:"Маг, Убийца",description:"Использует технологические способности и многократно применяет заклинания.",image:"tinker"},
+    {name:"Sniper",attribute:"agi",roles:"Керри, Дальний бой",description:"Атакует противников с большого расстояния.",image:"sniper"},
+    {name:"Slark",attribute:"agi",roles:"Керри, Убийца",description:"Быстро перемещается по карте и становится сильнее в затяжных боях.",image:"slark"},
+    {name:"Faceless Void",attribute:"agi",roles:"Керри, Инициатор",description:"Контролирует большую область с помощью Chronosphere.",image:"faceless_void"}
 ];
 
 const itemData = [
-    {name:"Aghanim's Scepter",price:"4200",image:"ultimate_scepter"},
-    {name:"Aghanim's Shard",price:"1400",image:"aghanims_shard"},
-    {name:"Black King Bar",price:"4050",image:"black_king_bar"},
-    {name:"Blink Dagger",price:"2250",image:"blink"},
-    {name:"Boots of Travel",price:"2500",image:"travel_boots"},
-    {name:"Butterfly",price:"5450",image:"butterfly"},
-    {name:"Daedalus",price:"5100",image:"greater_crit"},
-    {name:"Divine Rapier",price:"5600",image:"rapier"},
-    {name:"Heart of Tarrasque",price:"5200",image:"heart"},
-    {name:"Manta Style",price:"4600",image:"manta"},
-    {name:"Monkey King Bar",price:"4700",image:"monkey_king_bar"},
-    {name:"Radiance",price:"4700",image:"radiance"},
-    {name:"Scythe of Vyse",price:"5200",image:"sheepstick"},
-    {name:"Assault Cuirass",price:"5125",image:"assault"},
-    {name:"Abyssal Blade",price:"6250",image:"abyssal_blade"},
-    {name:"Bloodthorn",price:"6625",image:"bloodthorn"},
-    {name:"Desolator",price:"3500",image:"desolator"},
-    {name:"Eye of Skadi",price:"5300",image:"skadi"},
-    {name:"Gleipnir",price:"4450",image:"gleipnir"},
-    {name:"Guardian Greaves",price:"4950",image:"guardian_greaves"},
-    {name:"Linken's Sphere",price:"4800",image:"sphere"},
-    {name:"Orchid Malevolence",price:"3275",image:"orchid"},
-    {name:"Refresher Orb",price:"5000",image:"refresher"},
-    {name:"Shiva's Guard",price:"5175",image:"shivas_guard"}
+    {name:"Tango",price:90,image:"tango",category:"consumable"},
+    {name:"Healing Salve",price:100,image:"flask",category:"consumable"},
+    {name:"Clarity",price:50,image:"clarity",category:"consumable"},
+    {name:"Observer Ward",price:0,image:"ward_observer",category:"consumable"},
+    {name:"Sentry Ward",price:50,image:"ward_sentry",category:"consumable"},
+    {name:"Dust of Appearance",price:80,image:"dust",category:"consumable"},
+    {name:"Town Portal Scroll",price:100,image:"tpscroll",category:"consumable"},
+    {name:"Magic Stick",price:200,image:"branches",category:"defense"},
+    {name:"Magic Wand",price:450,image:"magic_wand",category:"defense"},
+    {name:"Boots of Speed",price:500,image:"boots",category:"mobility"},
+    {name:"Power Treads",price:1400,image:"power_treads",category:"mobility"},
+    {name:"Phase Boots",price:1500,image:"phase_boots",category:"mobility"},
+    {name:"Arcane Boots",price:1400,image:"arcane_boots",category:"mobility"},
+    {name:"Blink Dagger",price:2250,image:"blink",category:"mobility"},
+    {name:"Force Staff",price:2200,image:"force_staff",category:"mobility"},
+    {name:"Glimmer Cape",price:1950,image:"glimmer_cape",category:"defense"},
+    {name:"Black King Bar",price:4050,image:"black_king_bar",category:"defense"},
+    {name:"Linken's Sphere",price:4800,image:"sphere",category:"defense"},
+    {name:"Aeon Disk",price:3000,image:"aeon_disk",category:"defense"},
+    {name:"Pipe of Insight",price:3725,image:"pipe",category:"defense"},
+    {name:"Crimson Guard",price:3725,image:"crimson_guard",category:"defense"},
+    {name:"Blade Mail",price:2300,image:"blade_mail",category:"defense"},
+    {name:"Heart of Tarrasque",price:5200,image:"heart",category:"defense"},
+    {name:"Assault Cuirass",price:5125,image:"assault",category:"defense"},
+    {name:"Desolator",price:3500,image:"desolator",category:"attack"},
+    {name:"Daedalus",price:5100,image:"greater_crit",category:"attack"},
+    {name:"Monkey King Bar",price:4700,image:"monkey_king_bar",category:"attack"},
+    {name:"Butterfly",price:5450,image:"butterfly",category:"attack"},
+    {name:"Divine Rapier",price:5600,image:"rapier",category:"attack"},
+    {name:"Sange and Yasha",price:4200,image:"sange_and_yasha",category:"attack"},
+    {name:"Manta Style",price:4600,image:"manta",category:"attack"},
+    {name:"Satanic",price:5050,image:"satanic",category:"attack"},
+    {name:"Abyssal Blade",price:6250,image:"abyssal_blade",category:"attack"},
+    {name:"Bloodthorn",price:6625,image:"bloodthorn",category:"attack"},
+    {name:"Orchid Malevolence",price:3275,image:"orchid",category:"magic"},
+    {name:"Scythe of Vyse",price:5200,image:"sheepstick",category:"magic"},
+    {name:"Eul's Scepter",price:2625,image:"cyclone",category:"magic"},
+    {name:"Aether Lens",price:2275,image:"aether_lens",category:"magic"},
+    {name:"Kaya",price:2100,image:"kaya",category:"magic"},
+    {name:"Shiva's Guard",price:5175,image:"shivas_guard",category:"magic"},
+    {name:"Refresher Orb",price:5000,image:"refresher",category:"late"},
+    {name:"Radiance",price:4700,image:"radiance",category:"late"},
+    {name:"Eye of Skadi",price:5300,image:"skadi",category:"late"},
+    {name:"Aghanim's Scepter",price:4200,image:"ultimate_scepter",category:"late"},
+    {name:"Aghanim's Shard",price:1400,image:"aghanims_shard",category:"late"},
+    {name:"Boots of Travel",price:2500,image:"travel_boots",category:"late"},
+    {name:"Silver Edge",price:5450,image:"silver_edge",category:"late"},
+    {name:"Nullifier",price:4375,image:"nullifier",category:"late"},
+    {name:"Wind Waker",price:6825,image:"wind_waker",category:"late"}
 ];
 
 const heroGrid = document.getElementById("heroGrid");
 const itemsGrid = document.getElementById("itemsGrid");
 const heroSearch = document.getElementById("heroSearch");
 const emptyState = document.getElementById("emptyState");
+const itemSearch = document.getElementById("itemSearch");
+const itemEmpty = document.getElementById("itemEmpty");
+const pickerSearch = document.getElementById("pickerSearch");
+const pickerGrid = document.getElementById("pickerGrid");
 
 const modal = document.getElementById("heroModal");
 const modalImage = document.getElementById("modalImage");
@@ -73,32 +101,30 @@ const modalName = document.getElementById("modalName");
 const modalRole = document.getElementById("modalRole");
 const modalDescription = document.getElementById("modalDescription");
 
-let currentFilter = "all";
-
 const heroImageUrl = name =>
     `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${name}.png`;
 
 const itemImageUrl = name =>
     `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${name}.png`;
 
+let currentFilter = "all";
+let currentItemCategory = "all";
+let inventory = Array(6).fill(null);
+
 function renderHeroes() {
     const search = heroSearch.value.trim().toLowerCase();
 
-    const filteredHeroes = heroData.filter(hero => {
-        const matchesFilter =
-            currentFilter === "all" || hero.attribute === currentFilter;
-
-        const matchesSearch =
-            hero.name.toLowerCase().includes(search) ||
+    const filtered = heroData.filter(hero => {
+        const matchesFilter = currentFilter === "all" || hero.attribute === currentFilter;
+        const matchesSearch = hero.name.toLowerCase().includes(search) ||
             hero.roles.toLowerCase().includes(search);
-
         return matchesFilter && matchesSearch;
     });
 
     heroGrid.innerHTML = "";
-    emptyState.style.display = filteredHeroes.length === 0 ? "block" : "none";
+    emptyState.style.display = filtered.length ? "none" : "block";
 
-    filteredHeroes.forEach(hero => {
+    filtered.forEach(hero => {
         const card = document.createElement("article");
         card.className = "hero-card";
 
@@ -120,36 +146,7 @@ function renderHeroes() {
         info.append(name, roles);
         card.append(image, info);
         card.addEventListener("click", () => openHeroModal(hero));
-
-        heroGrid.appendChild(card);
-    });
-}
-
-function renderItems() {
-    itemsGrid.innerHTML = "";
-
-    itemData.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "item-card";
-
-        const image = document.createElement("img");
-        image.src = itemImageUrl(item.image);
-        image.alt = item.name;
-        image.loading = "lazy";
-        image.onerror = () => image.style.display = "none";
-
-        const info = document.createElement("div");
-        info.className = "item-info";
-
-        const name = document.createElement("h3");
-        name.textContent = item.name;
-
-        const price = document.createElement("p");
-        price.textContent = `Цена: ${item.price} золота`;
-
-        info.append(name, price);
-        card.append(image, info);
-        itemsGrid.appendChild(card);
+        heroGrid.append(card);
     });
 }
 
@@ -159,7 +156,6 @@ function openHeroModal(hero) {
     modalName.textContent = hero.name;
     modalRole.textContent = hero.roles;
     modalDescription.textContent = hero.description;
-
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
 }
@@ -169,19 +165,167 @@ function closeHeroModal() {
     document.body.style.overflow = "";
 }
 
+function renderItems() {
+    const search = itemSearch.value.trim().toLowerCase();
+
+    const filtered = itemData.filter(item => {
+        const categoryMatch = currentItemCategory === "all" ||
+            item.category === currentItemCategory;
+        return categoryMatch && item.name.toLowerCase().includes(search);
+    });
+
+    itemsGrid.innerHTML = "";
+    itemEmpty.style.display = filtered.length ? "none" : "block";
+
+    filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "item-card";
+
+        const image = document.createElement("img");
+        image.src = itemImageUrl(item.image);
+        image.alt = item.name;
+        image.onerror = () => image.style.display = "none";
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent = `${item.price} золота`;
+
+        const addButton = document.createElement("button");
+        addButton.className = "add-item";
+        addButton.textContent = "В инвентарь";
+        addButton.addEventListener("click", () => addToInventory(item));
+
+        info.append(name, price, addButton);
+        card.append(image, info);
+        itemsGrid.append(card);
+    });
+}
+
+function renderPicker() {
+    const search = pickerSearch.value.trim().toLowerCase();
+    const filtered = itemData.filter(item =>
+        item.name.toLowerCase().includes(search)
+    );
+
+    pickerGrid.innerHTML = "";
+
+    filtered.forEach(item => {
+        const button = document.createElement("button");
+        button.className = "picker-item";
+
+        const image = document.createElement("img");
+        image.src = itemImageUrl(item.image);
+        image.alt = item.name;
+        image.onerror = () => image.style.display = "none";
+
+        const text = document.createElement("span");
+        text.textContent = item.name;
+
+        const price = document.createElement("small");
+        price.textContent = `${item.price} золота`;
+
+        text.append(price);
+        button.append(image, text);
+        button.addEventListener("click", () => addToInventory(item));
+        pickerGrid.append(button);
+    });
+}
+
+function addToInventory(item) {
+    const emptyIndex = inventory.findIndex(slot => slot === null);
+
+    if (emptyIndex === -1) {
+        alert("Все шесть слотов инвентаря заняты.");
+        return;
+    }
+
+    inventory[emptyIndex] = item;
+    renderInventory();
+}
+
+function removeFromInventory(index) {
+    inventory[index] = null;
+    renderInventory();
+}
+
+function renderInventory() {
+    const container = document.getElementById("inventory");
+    container.innerHTML = "";
+
+    inventory.forEach((item, index) => {
+        const slot = document.createElement("div");
+        slot.className = "inventory-slot";
+
+        if (item) {
+            const image = document.createElement("img");
+            image.src = itemImageUrl(item.image);
+            image.alt = item.name;
+
+            const remove = document.createElement("button");
+            remove.textContent = "×";
+            remove.setAttribute("aria-label", "Убрать предмет");
+            remove.addEventListener("click", () => removeFromInventory(index));
+
+            slot.title = `${item.name}: ${item.price} золота`;
+            slot.append(image, remove);
+        } else {
+            const empty = document.createElement("span");
+            empty.className = "slot-empty";
+            empty.textContent = "+";
+            slot.append(empty);
+        }
+
+        container.append(slot);
+    });
+
+    updateNetworth();
+}
+
+function updateNetworth() {
+    const itemTotal = inventory.reduce((sum, item) =>
+        sum + (item ? item.price : 0), 0);
+
+    const gold = Math.max(0, Number(document.getElementById("extraGold").value) || 0);
+    const total = itemTotal + gold;
+
+    document.getElementById("itemTotal").textContent = itemTotal.toLocaleString("ru-RU");
+    document.getElementById("goldTotal").textContent = gold.toLocaleString("ru-RU");
+    document.getElementById("networthTotal").textContent = total.toLocaleString("ru-RU");
+}
+
 document.querySelectorAll(".filter").forEach(button => {
     button.addEventListener("click", () => {
-        document.querySelectorAll(".filter").forEach(item => {
-            item.classList.remove("active");
-        });
-
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
         button.classList.add("active");
         currentFilter = button.dataset.filter;
         renderHeroes();
     });
 });
 
+document.querySelectorAll(".item-filter").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".item-filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        currentItemCategory = button.dataset.category;
+        renderItems();
+    });
+});
+
 heroSearch.addEventListener("input", renderHeroes);
+itemSearch.addEventListener("input", renderItems);
+pickerSearch.addEventListener("input", renderPicker);
+
+document.getElementById("extraGold").addEventListener("input", updateNetworth);
+
+document.getElementById("resetInventory").addEventListener("click", () => {
+    inventory = Array(6).fill(null);
+    renderInventory();
+});
 
 document.getElementById("modalClose").addEventListener("click", closeHeroModal);
 
@@ -189,8 +333,47 @@ modal.addEventListener("click", event => {
     if (event.target === modal) closeHeroModal();
 });
 
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeHeroModal();
+const sides = [
+    {
+        name: "RADIANT",
+        eyebrow: "THE LIGHT",
+        description: "Силы Света. База Radiant расположена в юго-западной части карты. Их территория окружена зелёными лесами.",
+        location: "ЮГО-ЗАПАД",
+        className: "radiant"
+    },
+    {
+        name: "DIRE",
+        eyebrow: "THE DARKNESS",
+        description: "Силы Тьмы. База Dire находится в северо-восточной части карты. Их территория отличается мрачным ландшафтом.",
+        location: "СЕВЕРО-ВОСТОК",
+        className: "dire"
+    }
+];
+
+let currentSide = 0;
+
+function showSide(index) {
+    currentSide = (index + sides.length) % sides.length;
+    const side = sides[currentSide];
+
+    const card = document.getElementById("sideCard");
+    card.className = `side-card ${side.className}`;
+
+    document.getElementById("sideName").textContent = side.name;
+    document.getElementById("sideEyebrow").textContent = side.eyebrow;
+    document.getElementById("sideDescription").textContent = side.description;
+    document.getElementById("sideLocation").textContent = side.location;
+
+    document.querySelectorAll(".dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSide);
+    });
+}
+
+document.getElementById("sidePrev").addEventListener("click", () => showSide(currentSide - 1));
+document.getElementById("sideNext").addEventListener("click", () => showSide(currentSide + 1));
+
+document.querySelectorAll(".dot").forEach(dot => {
+    dot.addEventListener("click", () => showSide(Number(dot.dataset.side)));
 });
 
 const menuToggle = document.getElementById("menuToggle");
@@ -204,7 +387,6 @@ function closeMenu() {
 
 menuToggle.addEventListener("click", () => {
     const isOpen = navigation.classList.toggle("open");
-
     menuToggle.classList.toggle("active", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
@@ -214,18 +396,12 @@ navigation.querySelectorAll("a").forEach(link => {
 });
 
 document.addEventListener("click", event => {
-    if (
-        !navigation.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
+    if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) {
         closeMenu();
     }
 });
 
-const contactForm = document.getElementById("contactForm");
-const formStatus = document.getElementById("formStatus");
-
-contactForm.addEventListener("submit", event => {
+document.getElementById("contactForm").addEventListener("submit", event => {
     event.preventDefault();
 
     const message = {
@@ -235,43 +411,30 @@ contactForm.addEventListener("submit", event => {
         date: new Date().toISOString()
     };
 
-    if (!message.name || !message.email || !message.text) {
-        formStatus.textContent = "Заполни все поля.";
-        return;
-    }
+    const saved = JSON.parse(localStorage.getItem("ancientHubMessages") || "[]");
+    saved.push(message);
+    localStorage.setItem("ancientHubMessages", JSON.stringify(saved));
 
-    const savedMessages = JSON.parse(
-        localStorage.getItem("ancientHubMessages") || "[]"
-    );
+    document.getElementById("formStatus").textContent =
+        "Сообщение сохранено в браузере.";
 
-    savedMessages.push(message);
-
-    localStorage.setItem(
-        "ancientHubMessages",
-        JSON.stringify(savedMessages)
-    );
-
-    formStatus.textContent = "Сообщение сохранено в браузере!";
-    contactForm.reset();
+    event.target.reset();
 });
 
 const sections = document.querySelectorAll("main section[id]");
 const navLinks = document.querySelectorAll(".navigation a[href^='#']");
 
 window.addEventListener("scroll", () => {
-    let currentSection = "";
+    let current = "";
 
     sections.forEach(section => {
         if (window.scrollY >= section.offsetTop - 120) {
-            currentSection = section.id;
+            current = section.id;
         }
     });
 
     navLinks.forEach(link => {
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href") === `#${currentSection}`
-        );
+        link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
     });
 });
 
@@ -284,3 +447,6 @@ document.addEventListener("keydown", event => {
 
 renderHeroes();
 renderItems();
+renderPicker();
+renderInventory();
+showSide(0);
