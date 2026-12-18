@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ANCIENT HUB — база героев, предметов и мира Dota 2">
+    <meta name="description" content="ANCIENT HUB — фанатская база героев и предметов Dota 2">
     <title>ANCIENT HUB — Dota 2</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,7 +13,11 @@
 <header class="header">
     <a href="#home" class="logo">ANCIENT<span>HUB</span></a>
 
-    <button class="menu-toggle" id="menuToggle">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 
     <nav class="navigation" id="navigation">
         <a href="#home">Главная</a>
@@ -21,6 +25,7 @@
         <a href="#items">Предметы</a>
         <a href="#world">Мир Dota</a>
         <a href="#contact">Контакты</a>
+        <a href="https://www.dota2.com/" target="_blank" rel="noopener noreferrer">Официальный сайт</a>
     </nav>
 </header>
 
@@ -34,6 +39,7 @@
                 одной из самых известных MOBA-игр.
             </p>
             <a href="#heroes" class="main-button">ИЗУЧИТЬ ГЕРОЕВ</a>
+            <a href="https://www.dota2.com/" target="_blank" rel="noopener noreferrer" class="secondary-button">ОФИЦИАЛЬНЫЙ САЙТ</a>
         </div>
     </section>
 
@@ -81,8 +87,8 @@
                 <div class="world-symbol">☀</div>
                 <h3>RADIANT</h3>
                 <p>
-                    Силы Света защищают свой Древний и сражаются
-                    за сохранение порядка в мире.
+                    Светлая сторона карты. Здесь расположен один из двух Древних,
+                    который команда должна защищать от противника.
                 </p>
             </article>
 
@@ -90,8 +96,8 @@
                 <div class="world-symbol">◆</div>
                 <h3>DIRE</h3>
                 <p>
-                    Силы Тьмы стремятся уничтожить вражеский Древний
-                    и одержать победу над противником.
+                    Тёмная сторона карты. Её команда стремится уничтожить
+                    Древний противника и защитить собственную базу.
                 </p>
             </article>
         </div>
@@ -127,6 +133,7 @@
 <footer class="footer">
     <a href="#home" class="logo">ANCIENT<span>HUB</span></a>
     <p>Фанатский информационный сайт по Dota 2.</p>
+    <a href="https://www.dota2.com/" target="_blank" rel="noopener noreferrer">Официальный сайт Dota 2</a>
     <p>© 2026 ANCIENT HUB</p>
 </footer>
 
